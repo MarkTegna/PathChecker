@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.2.0] - 2026-05-31
+
+### Changed
+- Inventory mode is now additive — re-running inventory only adds new directories, never removes existing ones
+- Existing inventory entries are preserved across runs (case-insensitive duplicate detection)
+
+### Added
+- Log message showing merge counts: "X existing + Y new = Z total"
+
 ## [0.1.0] - 2026-05-31
 
 ### Added

@@ -121,11 +121,31 @@ def run_inventory(
     )
 
     if active_count == 0:
-        logger.warning("Zero active directories discovered")
+        logger.warning("Zero new active directories discovered in this scan")
+
+    # Merge with existing inventory (additive — never remove existing entries)
+    existing_dirs: list[str] = []
+    if os.path.exists(config.inventory_file):
+        try:
+            existing_dirs = read_inventory(config.inventory_file)
+            logger.info(f"Loaded {len(existing_dirs)} existing directories from inventory")
+        except (FileNotFoundError, configparser.Error) as e:
+            logger.warning(f"Could not read existing inventory, starting fresh: {e}")
+
+    # Build merged set: existing + new (preserving order, no duplicates)
+    # Normalize paths for case-insensitive comparison (Windows)
+    existing_normalized = {d.lower() for d in existing_dirs}
+    new_dirs = [d for d in active_dirs if d.lower() not in existing_normalized]
+    merged_dirs = existing_dirs + new_dirs
+
+    new_count = len(new_dirs)
+    logger.info(
+        f"Inventory update: {len(existing_dirs)} existing + {new_count} new = {len(merged_dirs)} total"
+    )
 
     # Write inventory file
     try:
-        write_inventory(active_dirs, config.inventory_file)
+        write_inventory(merged_dirs, config.inventory_file)
         logger.info(f"Inventory written to {config.inventory_file}")
     except OSError as e:
         logger.error(f"Failed to write inventory file: {e}")
