@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+*.egg
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# PyInstaller
+build/
+dist/
+*.spec.bak
+
+# IDE
+.vscode/
+.idea/
+
+# Logs and reports (runtime output)
+LOGS/
+REPORTS/
+
+# Configuration (generated at runtime)
+config.ini
+inventory.ini
+
+# OS
+Thumbs.db
+.DS_Store
